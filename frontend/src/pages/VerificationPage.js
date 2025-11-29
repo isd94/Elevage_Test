@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { verifyAPI } from '@/lib/api';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { toast } from 'sonner';
+import React, { useState } from &apos;react&apos;;
+import { useLanguage } from &apos;@/contexts/LanguageContext&apos;;
+import { verifyAPI } from &apos;@/lib/api&apos;;
+import { Card, CardContent, CardHeader, CardTitle } from &apos;@/components/ui/card&apos;;
+import { Button } from &apos;@/components/ui/button&apos;;
+import { Input } from &apos;@/components/ui/input&apos;;
+import { Badge } from &apos;@/components/ui/badge&apos;;
+import { toast } from &apos;sonner&apos;;
 import {
   Search,
   CheckCircle,
@@ -16,17 +16,17 @@ import {
   MapPin,
   Calendar,
   Tag
-} from 'lucide-react';
+} from &apos;lucide-react&apos;;
 
 const VerificationPage = () => {
   const { t } = useLanguage();
-  const [boucleId, setBoucleId] = useState('');
+  const [boucleId, setBoucleId] = useState(&apos;&apos;);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
   const handleVerify = async () => {
     if (!boucleId.trim()) {
-      toast.error('Veuillez entrer un ID de boucle');
+      toast.error(&apos;Veuillez entrer un ID de boucle&apos;);
       return;
     }
     
@@ -37,66 +37,66 @@ const VerificationPage = () => {
       const response = await verifyAPI.verify(boucleId.trim());
       setResult(response.data);
     } catch (error) {
-      toast.error('Erreur lors de la vérification');
+      toast.error(&apos;Erreur lors de la vérification&apos;);
     } finally {
       setLoading(false);
     }
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === &apos;Enter&apos;) {
       handleVerify();
     }
   };
 
   const statusColors = {
-    active: 'bg-green-100 text-green-800 border-green-200',
-    lost: 'bg-orange-100 text-orange-800 border-orange-200',
-    stolen: 'bg-red-100 text-red-800 border-red-200',
-    slaughtered: 'bg-gray-100 text-gray-800 border-gray-200',
-    pending: 'bg-blue-100 text-blue-800 border-blue-200',
-    sold: 'bg-purple-100 text-purple-800 border-purple-200'
+    active: &apos;bg-green-100 text-green-800 border-green-200&apos;,
+    lost: &apos;bg-orange-100 text-orange-800 border-orange-200&apos;,
+    stolen: &apos;bg-red-100 text-red-800 border-red-200&apos;,
+    slaughtered: &apos;bg-gray-100 text-gray-800 border-gray-200&apos;,
+    pending: &apos;bg-blue-100 text-blue-800 border-blue-200&apos;,
+    sold: &apos;bg-purple-100 text-purple-800 border-purple-200&apos;
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6" data-testid="verification-page">
+    <div className=&quot;max-w-2xl mx-auto space-y-6&quot; data-testid=&quot;verification-page&quot;>
       {/* Header */}
-      <div className="text-center">
-        <h1 className="font-poppins text-2xl md:text-3xl font-bold text-gray-900">
-          {t('verification')}
+      <div className=&quot;text-center&quot;>
+        <h1 className=&quot;font-poppins text-2xl md:text-3xl font-bold text-gray-900&quot;>
+          {t(&apos;verification&apos;)}
         </h1>
-        <p className="text-gray-600 mt-2">
-          Vérifiez l'identité et la provenance d'un animal
+        <p className=&quot;text-gray-600 mt-2&quot;>
+          Vérifiez l&apos;identité et la provenance d&apos;un animal
         </p>
       </div>
 
       {/* Search Card */}
-      <Card className="border-0 shadow-lg">
-        <CardContent className="p-6">
-          <div className="space-y-4">
-            <div className="relative">
-              <Tag className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+      <Card className=&quot;border-0 shadow-lg&quot;>
+        <CardContent className=&quot;p-6&quot;>
+          <div className=&quot;space-y-4&quot;>
+            <div className=&quot;relative&quot;>
+              <Tag className=&quot;absolute left-4 top-1/2 -translate-y-1/2 text-gray-400&quot; size={20} />
               <Input
                 value={boucleId}
                 onChange={(e) => setBoucleId(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Entrez ou scannez l'ID de la boucle (ex: SN-LOT001-000001)"
-                className="pl-12 h-14 text-lg font-mono"
-                data-testid="boucle-input"
+                placeholder=&quot;Entrez ou scannez l&apos;ID de la boucle (ex: SN-LOT001-000001)&quot;
+                className=&quot;pl-12 h-14 text-lg font-mono&quot;
+                data-testid=&quot;boucle-input&quot;
               />
             </div>
             <Button
               onClick={handleVerify}
               disabled={loading}
-              className="w-full h-14 bg-[#EDBB05] hover:bg-[#D4A804] text-black font-bold text-lg"
-              data-testid="verify-btn"
+              className=&quot;w-full h-14 bg-[#EDBB05] hover:bg-[#D4A804] text-black font-bold text-lg&quot;
+              data-testid=&quot;verify-btn&quot;
             >
               {loading ? (
-                <div className="w-6 h-6 border-2 border-black border-t-transparent rounded-full animate-spin mr-2"></div>
+                <div className=&quot;w-6 h-6 border-2 border-black border-t-transparent rounded-full animate-spin mr-2&quot;></div>
               ) : (
-                <Search className="mr-2" size={20} />
+                <Search className=&quot;mr-2&quot; size={20} />
               )}
-              {t('verify')}
+              {t(&apos;verify&apos;)}
             </Button>
           </div>
         </CardContent>
@@ -107,19 +107,19 @@ const VerificationPage = () => {
         <Card className={`border-0 shadow-lg overflow-hidden ${
           result.found 
             ? result.is_compliant 
-              ? 'ring-2 ring-green-500' 
-              : 'ring-2 ring-orange-500'
-            : 'ring-2 ring-red-500'
+              ? &apos;ring-2 ring-green-500&apos; 
+              : &apos;ring-2 ring-orange-500&apos;
+            : &apos;ring-2 ring-red-500&apos;
         }`}>
           {/* Status Header */}
           <div className={`p-4 ${
             result.found 
               ? result.is_compliant 
-                ? 'bg-green-500' 
-                : 'bg-orange-500'
-              : 'bg-red-500'
+                ? &apos;bg-green-500&apos; 
+                : &apos;bg-orange-500&apos;
+              : &apos;bg-red-500&apos;
           } text-white`}>
-            <div className="flex items-center gap-3">
+            <div className=&quot;flex items-center gap-3&quot;>
               {result.found ? (
                 result.is_compliant ? (
                   <CheckCircle size={32} />
@@ -130,53 +130,53 @@ const VerificationPage = () => {
                 <XCircle size={32} />
               )}
               <div>
-                <p className="font-bold text-xl">
+                <p className=&quot;font-bold text-xl&quot;>
                   {result.found 
                     ? result.is_compliant 
-                      ? t('compliant') 
-                      : t('nonCompliant')
-                    : t('animalNotFound')}
+                      ? t(&apos;compliant&apos;) 
+                      : t(&apos;nonCompliant&apos;)
+                    : t(&apos;animalNotFound&apos;)}
                 </p>
-                <p className="text-white/80">
+                <p className=&quot;text-white/80&quot;>
                   {result.found 
                     ? result.is_compliant 
-                      ? 'Cet animal est en règle' 
+                      ? &apos;Cet animal est en règle&apos; 
                       : `Statut: ${t(result.animal?.status)}`
-                    : 'Aucun animal enregistré avec cet ID'}
+                    : &apos;Aucun animal enregistré avec cet ID&apos;}
                 </p>
               </div>
             </div>
           </div>
 
           {result.found && result.animal && (
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <CardContent className=&quot;p-6&quot;>
+              <div className=&quot;grid grid-cols-1 md:grid-cols-2 gap-6&quot;>
                 {/* Animal Info */}
-                <div className="space-y-4">
-                  <h3 className="font-poppins font-semibold text-lg flex items-center gap-2">
-                    <Beef className="text-[#1E4620]" size={20} />
+                <div className=&quot;space-y-4&quot;>
+                  <h3 className=&quot;font-poppins font-semibold text-lg flex items-center gap-2&quot;>
+                    <Beef className=&quot;text-[#1E4620]&quot; size={20} />
                     Informations Animal
                   </h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
-                      <span className="text-gray-600">ID Boucle</span>
-                      <span className="font-mono font-semibold">{result.animal.boucle_id}</span>
+                  <div className=&quot;space-y-3&quot;>
+                    <div className=&quot;flex justify-between p-3 bg-gray-50 rounded-lg&quot;>
+                      <span className=&quot;text-gray-600&quot;>ID Boucle</span>
+                      <span className=&quot;font-mono font-semibold&quot;>{result.animal.boucle_id}</span>
                     </div>
-                    <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
-                      <span className="text-gray-600">Race</span>
-                      <span className="font-semibold">{result.animal.race}</span>
+                    <div className=&quot;flex justify-between p-3 bg-gray-50 rounded-lg&quot;>
+                      <span className=&quot;text-gray-600&quot;>Race</span>
+                      <span className=&quot;font-semibold&quot;>{result.animal.race}</span>
                     </div>
-                    <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
-                      <span className="text-gray-600">Sexe</span>
-                      <span className="font-semibold">{result.animal.sex === 'M' ? 'Mâle' : 'Femelle'}</span>
+                    <div className=&quot;flex justify-between p-3 bg-gray-50 rounded-lg&quot;>
+                      <span className=&quot;text-gray-600&quot;>Sexe</span>
+                      <span className=&quot;font-semibold&quot;>{result.animal.sex === &apos;M&apos; ? &apos;Mâle&apos; : &apos;Femelle&apos;}</span>
                     </div>
-                    <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
-                      <span className="text-gray-600">Âge</span>
-                      <span className="font-semibold">{result.animal.age_months} mois</span>
+                    <div className=&quot;flex justify-between p-3 bg-gray-50 rounded-lg&quot;>
+                      <span className=&quot;text-gray-600&quot;>Âge</span>
+                      <span className=&quot;font-semibold&quot;>{result.animal.age_months} mois</span>
                     </div>
-                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                      <span className="text-gray-600">Statut</span>
-                      <Badge variant="outline" className={statusColors[result.animal.status]}>
+                    <div className=&quot;flex justify-between items-center p-3 bg-gray-50 rounded-lg&quot;>
+                      <span className=&quot;text-gray-600&quot;>Statut</span>
+                      <Badge variant=&quot;outline&quot; className={statusColors[result.animal.status]}>
                         {t(result.animal.status)}
                       </Badge>
                     </div>
@@ -184,18 +184,18 @@ const VerificationPage = () => {
                 </div>
 
                 {/* Owner Info */}
-                <div className="space-y-4">
-                  <h3 className="font-poppins font-semibold text-lg flex items-center gap-2">
-                    <User className="text-[#1E4620]" size={20} />
+                <div className=&quot;space-y-4&quot;>
+                  <h3 className=&quot;font-poppins font-semibold text-lg flex items-center gap-2&quot;>
+                    <User className=&quot;text-[#1E4620]&quot; size={20} />
                     Propriétaire
                   </h3>
                   {result.owner ? (
-                    <div className="p-4 bg-[#E8F5E9] rounded-lg border border-green-200">
-                      <p className="font-semibold text-lg">{result.owner.name}</p>
-                      <div className="mt-2 space-y-1 text-sm text-gray-600">
-                        <p className="flex items-center gap-2">
+                    <div className=&quot;p-4 bg-[#E8F5E9] rounded-lg border border-green-200&quot;>
+                      <p className=&quot;font-semibold text-lg&quot;>{result.owner.name}</p>
+                      <div className=&quot;mt-2 space-y-1 text-sm text-gray-600&quot;>
+                        <p className=&quot;flex items-center gap-2&quot;>
                           <MapPin size={14} />
-                          {result.owner.region || 'Non spécifié'}
+                          {result.owner.region || &apos;Non spécifié&apos;}
                         </p>
                         {result.owner.phone && (
                           <p>Tél: {result.owner.phone}</p>
@@ -203,22 +203,22 @@ const VerificationPage = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-4 bg-gray-100 rounded-lg">
-                      <p className="text-gray-500">Propriétaire non disponible</p>
+                    <div className=&quot;p-4 bg-gray-100 rounded-lg&quot;>
+                      <p className=&quot;text-gray-500&quot;>Propriétaire non disponible</p>
                     </div>
                   )}
 
-                  <h3 className="font-poppins font-semibold text-lg flex items-center gap-2 pt-2">
-                    <Calendar className="text-[#1E4620]" size={20} />
+                  <h3 className=&quot;font-poppins font-semibold text-lg flex items-center gap-2 pt-2&quot;>
+                    <Calendar className=&quot;text-[#1E4620]&quot; size={20} />
                     Enregistrement
                   </h3>
-                  <div className="p-3 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-600">Date d'enregistrement</p>
-                    <p className="font-semibold">
-                      {new Date(result.animal.created_at).toLocaleDateString('fr-FR', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric'
+                  <div className=&quot;p-3 bg-gray-50 rounded-lg&quot;>
+                    <p className=&quot;text-sm text-gray-600&quot;>Date d&apos;enregistrement</p>
+                    <p className=&quot;font-semibold&quot;>
+                      {new Date(result.animal.created_at).toLocaleDateString(&apos;fr-FR&apos;, {
+                        day: &apos;numeric&apos;,
+                        month: &apos;long&apos;,
+                        year: &apos;numeric&apos;
                       })}
                     </p>
                   </div>
@@ -227,13 +227,13 @@ const VerificationPage = () => {
 
               {/* Warning for non-compliant */}
               {!result.is_compliant && (
-                <div className="mt-6 p-4 bg-orange-50 border border-orange-200 rounded-lg">
-                  <div className="flex items-start gap-3">
-                    <AlertTriangle className="text-orange-600 flex-shrink-0" size={24} />
+                <div className=&quot;mt-6 p-4 bg-orange-50 border border-orange-200 rounded-lg&quot;>
+                  <div className=&quot;flex items-start gap-3&quot;>
+                    <AlertTriangle className=&quot;text-orange-600 flex-shrink-0&quot; size={24} />
                     <div>
-                      <p className="font-semibold text-orange-800">Attention</p>
-                      <p className="text-sm text-orange-700">
-                        Cet animal a un statut "{t(result.animal.status)}". 
+                      <p className=&quot;font-semibold text-orange-800&quot;>Attention</p>
+                      <p className=&quot;text-sm text-orange-700&quot;>
+                        Cet animal a un statut &quot;{t(result.animal.status)}&quot;. 
                         Veuillez vérifier les documents du vendeur et contacter les autorités si nécessaire.
                       </p>
                     </div>
@@ -246,21 +246,21 @@ const VerificationPage = () => {
       )}
 
       {/* Instructions */}
-      <Card className="border-0 shadow-sm bg-gray-50">
-        <CardContent className="p-6">
-          <h3 className="font-semibold mb-3">Comment utiliser</h3>
-          <ol className="space-y-2 text-sm text-gray-600">
-            <li className="flex items-start gap-2">
-              <span className="w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs">1</span>
-              <span>Scannez la boucle électronique de l'animal ou entrez l'ID manuellement</span>
+      <Card className=&quot;border-0 shadow-sm bg-gray-50&quot;>
+        <CardContent className=&quot;p-6&quot;>
+          <h3 className=&quot;font-semibold mb-3&quot;>Comment utiliser</h3>
+          <ol className=&quot;space-y-2 text-sm text-gray-600&quot;>
+            <li className=&quot;flex items-start gap-2&quot;>
+              <span className=&quot;w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs&quot;>1</span>
+              <span>Scannez la boucle électronique de l&apos;animal ou entrez l&apos;ID manuellement</span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs">2</span>
-              <span>Cliquez sur "Vérifier" pour consulter les informations</span>
+            <li className=&quot;flex items-start gap-2&quot;>
+              <span className=&quot;w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs&quot;>2</span>
+              <span>Cliquez sur &quot;Vérifier&quot; pour consulter les informations</span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs">3</span>
-              <span>Vérifiez que le statut est "Actif" et que le propriétaire correspond</span>
+            <li className=&quot;flex items-start gap-2&quot;>
+              <span className=&quot;w-6 h-6 bg-[#1E4620] text-white rounded-full flex items-center justify-center flex-shrink-0 text-xs&quot;>3</span>
+              <span>Vérifiez que le statut est &quot;Actif&quot; et que le propriétaire correspond</span>
             </li>
           </ol>
         </CardContent>
