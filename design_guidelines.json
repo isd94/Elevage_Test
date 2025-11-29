@@ -1,0 +1,155 @@
+{
+  "identity": {
+    "persona": "E1",
+    "philosophy": "Digital Savanna: Merging organic agricultural aesthetics with Swiss-precision data interfaces. Institutional authority without the boredom.",
+    "principles": [
+      "Field-First Ergonomics: Buttons must be hit-able with gloves on a bouncing truck.",
+      "Data as Landscape: Statistics should feel like a terrain map, not a spreadsheet.",
+      "Contrast is King: Sunlight readability is the #1 metric for field interfaces.",
+      "Identity is Sacred: The animal's profile is the 'Hero' of the story."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "Poppins, sans-serif",
+      "weights": [600, 700],
+      "usage": "Page titles, Section headers, Modal titles. Use tight tracking (-0.02em).",
+      "sizes": {
+        "h1": "text-3xl md:text-4xl lg:text-5xl",
+        "h2": "text-2xl md:text-3xl",
+        "h3": "text-xl md:text-2xl"
+      }
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": [400, 500],
+      "usage": "Form labels, Data tables, Paragraphs. Optimized for small text legibility.",
+      "sizes": {
+        "base": "text-base",
+        "sm": "text-sm",
+        "xs": "text-xs"
+      }
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#1E4620",
+        "foreground": "#FFFFFF",
+        "description": "Deep Forest Green - Represents Ministry/Authority"
+      },
+      "secondary": {
+        "DEFAULT": "#E8F5E9",
+        "foreground": "#1E4620",
+        "description": "Pale Mint - For active states and backgrounds"
+      },
+      "accent": {
+        "DEFAULT": "#EDBB05",
+        "foreground": "#1A1A1A",
+        "description": "Senegal Yellow - For CTAs and Warnings"
+      },
+      "destructive": {
+        "DEFAULT": "#D32F2F",
+        "foreground": "#FFFFFF",
+        "description": "Alert Red - For 'Stolen' or 'Delete'"
+      },
+      "background": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0"
+    },
+    "status_colors": {
+      "active": "bg-green-100 text-green-800 border-green-200",
+      "lost": "bg-orange-100 text-orange-800 border-orange-200",
+      "stolen": "bg-red-100 text-red-800 border-red-200",
+      "slaughtered": "bg-gray-100 text-gray-800 border-gray-200",
+      "pending": "bg-blue-100 text-blue-800 border-blue-200"
+    }
+  },
+  "layout_strategy": {
+    "global": "Responsive Grid System",
+    "modes": {
+      "admin_dashboard": {
+        "type": "Bento Grid",
+        "grid_cols": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12",
+        "gap": "gap-6",
+        "padding": "p-6 md:p-8"
+      },
+      "field_tablet": {
+        "type": "Single Column Focus",
+        "container": "max-w-2xl mx-auto",
+        "input_height": "h-14",
+        "button_height": "h-14",
+        "touch_target": "min-h-[48px]"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-4 md:p-8",
+      "card_padding": "p-6",
+      "section_gap": "gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-lg font-medium transition-all active:scale-95",
+      "primary": "bg-[#1E4620] text-white hover:bg-[#163818] shadow-lg shadow-green-900/20",
+      "secondary": "bg-white border-2 border-[#1E4620] text-[#1E4620] hover:bg-green-50",
+      "accent": "bg-[#EDBB05] text-black hover:bg-[#D4A804] font-bold",
+      "ghost": "hover:bg-gray-100 text-gray-600"
+    },
+    "cards": {
+      "style": "bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200",
+      "animal_profile": "Overflow-hidden. Image top (aspect-video) or left (avatar). Status badge absolute top-right."
+    },
+    "forms": {
+      "input": "h-12 rounded-lg border-gray-300 focus:border-[#1E4620] focus:ring-[#1E4620] bg-gray-50/50",
+      "label": "text-sm font-semibold text-gray-700 mb-2 block uppercase tracking-wide"
+    },
+    "navigation": {
+      "sidebar": "bg-[#1E4620] text-white w-64 hidden md:block",
+      "mobile_nav": "bg-white border-t border-gray-200 fixed bottom-0 w-full z-50 md:hidden h-16 flex justify-around items-center"
+    }
+  },
+  "visual_assets": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.pexels.com/photos/8905696/pexels-photo-8905696.jpeg",
+        "description": "Zebu cattle herd in field - Use for Login/Landing background with overlay"
+      },
+      {
+        "category": "animal_profile_placeholder",
+        "url": "https://images.pexels.com/photos/15582922/pexels-photo-15582922.jpeg",
+        "description": "Close up of Zebu cow - Use for Animal Profile Card placeholder"
+      },
+      {
+        "category": "agent_action",
+        "url": "https://images.pexels.com/photos/4483942/pexels-photo-4483942.jpeg",
+        "description": "Veterinarian/Agent working - Use for 'Agent Management' or 'How it works'"
+      },
+      {
+        "category": "farmer_context",
+        "url": "https://images.unsplash.com/photo-1627829380497-49c37b769ea6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxhZnJpY2FuJTIwZmFybWVyJTIwdXNpbmclMjB0YWJsZXQlMjBmaWVsZHxlbnwwfHx8fDE3NjQ0Mzg0NTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Farmer in field - Use for Farmer Dashboard welcome"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px for elegance, 2px for active states."
+    }
+  },
+  "accessibility": {
+    "contrast": "WCAG AA compliant. Text on primary buttons must be White. Text on Accent buttons must be Black.",
+    "touch_targets": "All interactive elements on tablet view must be at least 48x48px.",
+    "focus_states": "Visible ring-2 ring-offset-2 ring-[#EDBB05] for keyboard navigation."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds. Use flat, clean colors or subtle noise textures.",
+    "Avoid 'Inter' for headings. Use 'Poppins'.",
+    "Never center text in long paragraphs. Left align for readability.",
+    "Use 'sonner' for all toast notifications.",
+    "All inputs must have 'data-testid' attributes.",
+    "Tablet view: Hide sidebar, use bottom navigation bar or hamburger menu.",
+    "Forms: Split long forms into steps (Wizard pattern) for mobile/tablet users."
+  ],
+  "instructions_to_main_agent": "You are building the MVP. Start by setting up the layout shell (Sidebar + Header). Then build the Dashboard. Then the Animal Registration Form. Use the provided image URLs for placeholders. Strictly follow the color palette."
+}
