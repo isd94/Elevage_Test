@@ -17,9 +17,9 @@ import { toast } from 'sonner';
 import { User, Mail, Lock, Phone, MapPin, Globe } from 'lucide-react';
 
 const REGIONS = [
-  'Dakar', 'Thiès', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
-  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sédhiou', 
-  'Kédougou', 'Matam', 'Kaffrine'
+  'Dakar', 'Thies', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
+  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sedhiou', 
+  'Kedougou', 'Matam', 'Kaffrine'
 ];
 
 const RegisterPage = () => {
@@ -78,23 +78,23 @@ const RegisterPage = () => {
         <div className="absolute inset-0 bg-[#1E4620]/80"></div>
         <div className="relative z-10 flex flex-col justify-center p-12 text-white">
           <h1 className="font-poppins text-4xl font-bold mb-4">
-            Rejoignez le réseau
+            Rejoignez le reseau
           </h1>
           <p className="text-xl text-white/90 mb-8">
-            Créez votre compte pour gérer l'identification de votre bétail
+            Creez votre compte pour gerer l&apos;identification de votre betail
           </p>
           <ul className="space-y-3 text-white/80">
             <li className="flex items-center gap-2">
               <div className="w-6 h-6 bg-[#EDBB05] rounded-full flex items-center justify-center text-black text-sm">✓</div>
-              Suivi en temps réel de vos animaux
+              Suivi en temps reel de vos animaux
             </li>
             <li className="flex items-center gap-2">
               <div className="w-6 h-6 bg-[#EDBB05] rounded-full flex items-center justify-center text-black text-sm">✓</div>
-              Carte d'identité numérique
+              Carte d&apos;identite numerique
             </li>
             <li className="flex items-center gap-2">
               <div className="w-6 h-6 bg-[#EDBB05] rounded-full flex items-center justify-center text-black text-sm">✓</div>
-              Déclarations simplifiées
+              Declarations simplifiees
             </li>
           </ul>
         </div>
@@ -112,7 +112,7 @@ const RegisterPage = () => {
               data-testid="language-toggle"
             >
               <Globe size={18} />
-              {language === 'fr' ? 'English' : 'Français'}
+              {language === 'fr' ? 'English' : 'Francais'}
             </Button>
           </div>
 
@@ -122,7 +122,7 @@ const RegisterPage = () => {
                 {t('register')}
               </CardTitle>
               <CardDescription className="text-gray-600">
-                Créez votre compte éleveur
+                Creez votre compte eleveur
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -231,7 +231,7 @@ const RegisterPage = () => {
                       type="password"
                       value={formData.password}
                       onChange={(e) => handleChange('password', e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="********"
                       className="pl-10 h-12 bg-gray-50"
                       required
                       data-testid="password-input"
@@ -249,7 +249,7 @@ const RegisterPage = () => {
                       type="password"
                       value={formData.confirmPassword}
                       onChange={(e) => handleChange('confirmPassword', e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="********"
                       className="pl-10 h-12 bg-gray-50"
                       required
                       data-testid="confirm-password-input"
@@ -268,7 +268,7 @@ const RegisterPage = () => {
               </form>
 
               <p className="text-center text-sm text-gray-600">
-                Déjà un compte ?{' '}
+                Deja un compte ?{' '}
                 <Link 
                   to="/login" 
                   className="text-[#1E4620] font-semibold hover:underline"

@@ -36,7 +36,6 @@ const AnimalDetailPage = () => {
         const response = await animalsAPI.getById(id);
         setAnimal(response.data);
         
-        // Fetch owner info
         if (response.data.owner_id) {
           const ownerResponse = await usersAPI.getById(response.data.owner_id);
           setOwner(ownerResponse.data);
@@ -72,8 +71,8 @@ const AnimalDetailPage = () => {
   if (!animal) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-600">Animal non trouvé</p>
-        <Button variant="link" onClick={() => navigate('/animals')}>Retour à la liste</Button>
+        <p className="text-gray-600">Animal non trouve</p>
+        <Button variant="link" onClick={() => navigate('/animals')}>Retour a la liste</Button>
       </div>
     );
   }
@@ -96,7 +95,7 @@ const AnimalDetailPage = () => {
                 {t(animal.status)}
               </Badge>
             </div>
-            <p className="text-gray-600">{animal.race} • {animal.sex === 'M' ? t('male') : t('female')}</p>
+            <p className="text-gray-600">{animal.race} - {animal.sex === 'M' ? t('male') : t('female')}</p>
           </div>
         </div>
         <div className="flex gap-3">
@@ -129,13 +128,12 @@ const AnimalDetailPage = () => {
                 <span className="font-bold text-black">SN</span>
               </div>
               <div>
-                <p className="font-semibold">Carte d'Identité</p>
-                <p className="text-xs text-white/70">République du Sénégal</p>
+                <p className="font-semibold">Carte d&apos;Identite</p>
+                <p className="text-xs text-white/70">Republique du Senegal</p>
               </div>
             </div>
           </div>
           <CardContent className="p-0">
-            {/* Animal Photo */}
             <div className="aspect-video bg-gray-100 relative">
               <img
                 src={animal.photos?.[0] || 'https://images.pexels.com/photos/15582922/pexels-photo-15582922.jpeg'}
@@ -149,7 +147,6 @@ const AnimalDetailPage = () => {
               </div>
             </div>
             
-            {/* Details */}
             <div className="p-4 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -158,10 +155,10 @@ const AnimalDetailPage = () => {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 uppercase tracking-wide">Sexe</p>
-                  <p className="font-semibold">{animal.sex === 'M' ? 'Mâle' : 'Femelle'}</p>
+                  <p className="font-semibold">{animal.sex === 'M' ? 'Male' : 'Femelle'}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 uppercase tracking-wide">Âge</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wide">Age</p>
                   <p className="font-semibold">{animal.age_months} mois</p>
                 </div>
                 <div>
@@ -171,7 +168,7 @@ const AnimalDetailPage = () => {
               </div>
               
               <div className="border-t pt-3">
-                <p className="text-xs text-gray-500 uppercase tracking-wide">Propriétaire</p>
+                <p className="text-xs text-gray-500 uppercase tracking-wide">Proprietaire</p>
                 <p className="font-semibold">{owner?.name || '-'}</p>
                 <p className="text-sm text-gray-600">{owner?.region}</p>
               </div>
@@ -205,7 +202,7 @@ const AnimalDetailPage = () => {
             <TabsContent value="info">
               <Card className="border-0 shadow-md">
                 <CardHeader>
-                  <CardTitle className="font-poppins text-lg">Informations générales</CardTitle>
+                  <CardTitle className="font-poppins text-lg">Informations generales</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -219,7 +216,7 @@ const AnimalDetailPage = () => {
                     <div className="p-4 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-2 text-gray-600 mb-1">
                         <Calendar size={16} />
-                        <span className="text-sm">Enregistré le</span>
+                        <span className="text-sm">Enregistre le</span>
                       </div>
                       <p className="font-semibold">
                         {new Date(animal.created_at).toLocaleDateString('fr-FR')}
@@ -228,7 +225,7 @@ const AnimalDetailPage = () => {
                     <div className="p-4 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-2 text-gray-600 mb-1">
                         <Weight size={16} />
-                        <span className="text-sm">Poids estimé</span>
+                        <span className="text-sm">Poids estime</span>
                       </div>
                       <p className="font-semibold">{animal.weight_kg || '-'} kg</p>
                     </div>
@@ -256,7 +253,7 @@ const AnimalDetailPage = () => {
                 <CardHeader>
                   <CardTitle className="font-poppins text-lg flex items-center gap-2">
                     <Heart className="text-red-500" size={20} />
-                    Dossier santé
+                    Dossier sante
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -279,7 +276,7 @@ const AnimalDetailPage = () => {
                   ) : (
                     <div className="text-center py-8 text-gray-500">
                       <Heart className="mx-auto h-12 w-12 text-gray-300" />
-                      <p className="mt-2">Aucun dossier santé enregistré</p>
+                      <p className="mt-2">Aucun dossier sante enregistre</p>
                     </div>
                   )}
                 </CardContent>
@@ -316,7 +313,7 @@ const AnimalDetailPage = () => {
                   ) : (
                     <div className="text-center py-8 text-gray-500">
                       <Truck className="mx-auto h-12 w-12 text-gray-300" />
-                      <p className="mt-2">Aucun mouvement enregistré</p>
+                      <p className="mt-2">Aucun mouvement enregistre</p>
                     </div>
                   )}
                 </CardContent>

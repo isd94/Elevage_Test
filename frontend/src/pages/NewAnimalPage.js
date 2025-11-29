@@ -28,12 +28,12 @@ import {
 } from 'lucide-react';
 
 const REGIONS = [
-  'Dakar', 'Thiès', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
-  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sédhiou', 
-  'Kédougou', 'Matam', 'Kaffrine'
+  'Dakar', 'Thies', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
+  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sedhiou', 
+  'Kedougou', 'Matam', 'Kaffrine'
 ];
 
-const RACES = ['Gobra', 'Ndama', 'Djakoré', 'Maure', 'Peul', 'Métis'];
+const RACES = ['Gobra', 'Ndama', 'Djakore', 'Maure', 'Peul', 'Metis'];
 
 const NewAnimalPage = () => {
   const { t } = useLanguage();
@@ -62,14 +62,12 @@ const NewAnimalPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Fetch available boucles for this agent
         const bouclesResponse = await bouclesAPI.getAll({ 
           status: 'stock',
           assigned_to: user?.id
         });
         setAvailableBoucles(bouclesResponse.data);
 
-        // Fetch eleveurs
         if (user?.role === 'admin' || user?.role === 'agent') {
           const usersResponse = await usersAPI.getAll();
           setOwners(usersResponse.data.filter(u => u.role === 'eleveur'));
@@ -100,13 +98,13 @@ const NewAnimalPage = () => {
           setGettingLocation(false);
         },
         (error) => {
-          toast.error('Impossible d\'obtenir la position GPS');
+          toast.error('Impossible d&apos;obtenir la position GPS');
           setGettingLocation(false);
         },
         { enableHighAccuracy: true }
       );
     } else {
-      toast.error('Géolocalisation non supportée');
+      toast.error('Geolocalisation non supportee');
       setGettingLocation(false);
     }
   };
@@ -115,11 +113,11 @@ const NewAnimalPage = () => {
     e.preventDefault();
     
     if (!formData.boucle_id) {
-      toast.error('Veuillez sélectionner une boucle');
+      toast.error('Veuillez selectionner une boucle');
       return;
     }
     if (!formData.owner_id) {
-      toast.error('Veuillez sélectionner un propriétaire');
+      toast.error('Veuillez selectionner un proprietaire');
       return;
     }
     
@@ -132,10 +130,10 @@ const NewAnimalPage = () => {
       };
       
       await animalsAPI.create(payload);
-      toast.success('Animal enregistré avec succès');
+      toast.success('Animal enregistre avec succes');
       navigate('/animals');
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Erreur lors de l\'enregistrement');
+      toast.error(error.response?.data?.detail || 'Erreur lors de l&apos;enregistrement');
     } finally {
       setLoading(false);
     }
@@ -153,7 +151,7 @@ const NewAnimalPage = () => {
           <h1 className="font-poppins text-2xl font-bold text-gray-900">
             {t('registerAnimal')}
           </h1>
-          <p className="text-gray-600">Enregistrez un nouvel animal dans le système</p>
+          <p className="text-gray-600">Enregistrez un nouvel animal dans le systeme</p>
         </div>
       </div>
 
@@ -163,9 +161,9 @@ const NewAnimalPage = () => {
           <CardHeader className="pb-4">
             <CardTitle className="font-poppins text-lg flex items-center gap-2">
               <Tag className="text-[#1E4620]" size={20} />
-              Boucle électronique
+              Boucle electronique
             </CardTitle>
-            <CardDescription>Scannez ou sélectionnez la boucle à attribuer</CardDescription>
+            <CardDescription>Scannez ou selectionnez la boucle a attribuer</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,7 +173,7 @@ const NewAnimalPage = () => {
                 </Label>
                 <Select value={formData.boucle_id} onValueChange={(v) => handleChange('boucle_id', v)}>
                   <SelectTrigger className="h-14" data-testid="boucle-select">
-                    <SelectValue placeholder="Sélectionner une boucle" />
+                    <SelectValue placeholder="Selectionner une boucle" />
                   </SelectTrigger>
                   <SelectContent>
                     {availableBoucles.map(boucle => (
@@ -208,7 +206,7 @@ const NewAnimalPage = () => {
         {/* Animal Info */}
         <Card className="border-0 shadow-md">
           <CardHeader className="pb-4">
-            <CardTitle className="font-poppins text-lg">Informations de l'animal</CardTitle>
+            <CardTitle className="font-poppins text-lg">Informations de l&apos;animal</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -218,7 +216,7 @@ const NewAnimalPage = () => {
                 </Label>
                 <Select value={formData.race} onValueChange={(v) => handleChange('race', v)}>
                   <SelectTrigger className="h-12" data-testid="race-select">
-                    <SelectValue placeholder="Sélectionner" />
+                    <SelectValue placeholder="Selectionner" />
                   </SelectTrigger>
                   <SelectContent>
                     {RACES.map(race => (
@@ -243,7 +241,7 @@ const NewAnimalPage = () => {
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-                  Âge (mois) *
+                  Age (mois) *
                 </Label>
                 <Input
                   type="number"
@@ -259,7 +257,7 @@ const NewAnimalPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-                  Poids estimé (kg)
+                  Poids estime (kg)
                 </Label>
                 <Input
                   type="number"
@@ -291,18 +289,18 @@ const NewAnimalPage = () => {
           <CardHeader className="pb-4">
             <CardTitle className="font-poppins text-lg flex items-center gap-2">
               <User className="text-[#1E4620]" size={20} />
-              Propriétaire & Localisation
+              Proprietaire et Localisation
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-                  Propriétaire *
+                  Proprietaire *
                 </Label>
                 <Select value={formData.owner_id} onValueChange={(v) => handleChange('owner_id', v)}>
                   <SelectTrigger className="h-12" data-testid="owner-select">
-                    <SelectValue placeholder="Sélectionner un éleveur" />
+                    <SelectValue placeholder="Selectionner un eleveur" />
                   </SelectTrigger>
                   <SelectContent>
                     {owners.map(owner => (
@@ -315,11 +313,11 @@ const NewAnimalPage = () => {
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-                  Région
+                  Region
                 </Label>
                 <Select value={formData.region} onValueChange={(v) => handleChange('region', v)}>
                   <SelectTrigger className="h-12" data-testid="region-select">
-                    <SelectValue placeholder="Sélectionner une région" />
+                    <SelectValue placeholder="Selectionner une region" />
                   </SelectTrigger>
                   <SelectContent>
                     {REGIONS.map(region => (
@@ -384,14 +382,14 @@ const NewAnimalPage = () => {
           <CardHeader className="pb-4">
             <CardTitle className="font-poppins text-lg flex items-center gap-2">
               <Camera className="text-[#1E4620]" size={20} />
-              Photos & Notes
+              Photos et Notes
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Photo Upload Placeholder */}
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
               <Camera className="mx-auto h-12 w-12 text-gray-400" />
-              <p className="mt-2 text-gray-600">Glissez des photos ou cliquez pour télécharger</p>
+              <p className="mt-2 text-gray-600">Glissez des photos ou cliquez pour telecharger</p>
               <p className="text-xs text-gray-500 mt-1">Face, profil, marques naturelles</p>
               <Button type="button" variant="outline" className="mt-4" data-testid="upload-photos-btn">
                 {t('uploadPhotos')}
@@ -405,7 +403,7 @@ const NewAnimalPage = () => {
               <Textarea
                 value={formData.notes}
                 onChange={(e) => handleChange('notes', e.target.value)}
-                placeholder="Informations supplémentaires sur l'animal..."
+                placeholder="Informations supplementaires sur l'animal..."
                 rows={4}
                 data-testid="notes-input"
               />

@@ -49,10 +49,10 @@ const DashboardPage = () => {
     setSeeding(true);
     try {
       await seedAPI.seedDemo();
-      toast.success('Données de démonstration créées');
+      toast.success('Donnees de demonstration creees');
       fetchStats();
     } catch (error) {
-      toast.error('Erreur lors de la création des données');
+      toast.error('Erreur lors de la creation des donnees');
     } finally {
       setSeeding(false);
     }
@@ -84,7 +84,7 @@ const DashboardPage = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="font-poppins text-2xl md:text-3xl font-bold text-gray-900">
-            {t('welcome')}, {user?.name?.split(' ')[0]} 👋
+            {t('welcome')}, {user?.name?.split(' ')[0]}
           </h1>
           <p className="text-gray-600 mt-1">{t('welcomeMessage')}</p>
         </div>
@@ -97,7 +97,7 @@ const DashboardPage = () => {
               data-testid="seed-data-btn"
             >
               <RefreshCw className={`mr-2 h-4 w-4 ${seeding ? 'animate-spin' : ''}`} />
-              {seeding ? 'Création...' : 'Créer données démo'}
+              {seeding ? 'Creation...' : 'Creer donnees demo'}
             </Button>
           )}
           {(user?.role === 'agent' || user?.role === 'admin') && (
@@ -151,7 +151,7 @@ const DashboardPage = () => {
             </div>
             <div className="mt-3 flex items-center text-sm text-gray-500">
               <Clock size={16} className="mr-1" />
-              Aujourd'hui
+              Aujourd&apos;hui
             </div>
           </CardContent>
         </Card>
@@ -171,7 +171,7 @@ const DashboardPage = () => {
             </div>
             <div className="mt-3 flex items-center text-sm text-gray-500">
               <Users size={16} className="mr-1" />
-              {stats?.total_eleveurs || 0} éleveurs
+              {stats?.total_eleveurs || 0} eleveurs
             </div>
           </CardContent>
         </Card>
@@ -191,7 +191,7 @@ const DashboardPage = () => {
             </div>
             <div className="mt-3 flex items-center text-sm">
               <AlertTriangle className="text-orange-500 mr-1" size={16} />
-              <span className="text-orange-600">À valider</span>
+              <span className="text-orange-600">A valider</span>
             </div>
           </CardContent>
         </Card>
@@ -260,7 +260,7 @@ const DashboardPage = () => {
                   <p className="font-bold text-lg text-green-700">{stats?.boucles?.stock || 0}</p>
                 </div>
                 <div className="p-3 bg-blue-50 rounded-lg">
-                  <p className="text-xs text-gray-600">Utilisées</p>
+                  <p className="text-xs text-gray-600">Utilisees</p>
                   <p className="font-bold text-lg text-blue-700">{stats?.boucles?.used || 0}</p>
                 </div>
               </div>
@@ -291,7 +291,7 @@ const DashboardPage = () => {
                 onClick={() => navigate('/declarations')}
               >
                 <AlertTriangle size={24} />
-                <span>Déclarer perte</span>
+                <span>Declarer perte</span>
               </Button>
               <Button 
                 variant="outline" 
@@ -299,7 +299,7 @@ const DashboardPage = () => {
                 onClick={() => navigate('/declarations')}
               >
                 <Tag size={24} />
-                <span>Déclarer vente</span>
+                <span>Declarer vente</span>
               </Button>
               <Button 
                 variant="outline" 

@@ -71,10 +71,10 @@ const SlaughterPage = () => {
         setVerifiedAnimal(response.data);
         setDialogOpen(true);
       } else {
-        toast.error('Animal non trouvé');
+        toast.error('Animal non trouve');
       }
     } catch (error) {
-      toast.error('Erreur lors de la vérification');
+      toast.error('Erreur lors de la verification');
     } finally {
       setVerifying(false);
     }
@@ -89,7 +89,7 @@ const SlaughterPage = () => {
         animal_id: verifiedAnimal.animal.id,
         notes: notes
       });
-      toast.success('Abattage déclaré, certificat généré');
+      toast.success('Abattage declare, certificat genere');
       setDialogOpen(false);
       setVerifiedAnimal(null);
       setBoucleId('');
@@ -125,7 +125,7 @@ const SlaughterPage = () => {
         <CardContent className="p-6">
           <h2 className="font-poppins font-semibold text-xl mb-4 flex items-center gap-2">
             <Scissors size={24} />
-            Déclarer un abattage
+            Declarer un abattage
           </h2>
           <div className="flex gap-4">
             <Input
@@ -146,7 +146,7 @@ const SlaughterPage = () => {
               ) : (
                 <Search className="mr-2" size={20} />
               )}
-              Vérifier
+              Verifier
             </Button>
           </div>
         </CardContent>
@@ -156,7 +156,7 @@ const SlaughterPage = () => {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Confirmer l'abattage</DialogTitle>
+            <DialogTitle>Confirmer l&apos;abattage</DialogTitle>
           </DialogHeader>
           
           {verifiedAnimal && (
@@ -193,11 +193,11 @@ const SlaughterPage = () => {
                   <p className="font-semibold">{verifiedAnimal.animal?.race}</p>
                 </div>
                 <div className="p-3 bg-gray-50 rounded-lg">
-                  <p className="text-xs text-gray-500">Propriétaire</p>
+                  <p className="text-xs text-gray-500">Proprietaire</p>
                   <p className="font-semibold">{verifiedAnimal.owner?.name || '-'}</p>
                 </div>
                 <div className="p-3 bg-gray-50 rounded-lg">
-                  <p className="text-xs text-gray-500">Région</p>
+                  <p className="text-xs text-gray-500">Region</p>
                   <p className="font-semibold">{verifiedAnimal.animal?.region || '-'}</p>
                 </div>
               </div>
@@ -229,7 +229,7 @@ const SlaughterPage = () => {
                   className="flex-1 bg-[#1E4620] hover:bg-[#163818]"
                   data-testid="confirm-slaughter-btn"
                 >
-                  {declaring ? 'Traitement...' : 'Confirmer l\'abattage'}
+                  {declaring ? 'Traitement...' : 'Confirmer l&apos;abattage'}
                 </Button>
               </div>
             </div>
@@ -242,7 +242,7 @@ const SlaughterPage = () => {
         <CardHeader>
           <CardTitle className="font-poppins text-lg flex items-center gap-2">
             <Award className="text-[#EDBB05]" size={20} />
-            Certificats d'abattage
+            Certificats d&apos;abattage
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -250,7 +250,7 @@ const SlaughterPage = () => {
             <div className="text-center py-12">
               <FileText className="mx-auto h-12 w-12 text-gray-400" />
               <h3 className="mt-4 text-lg font-semibold text-gray-900">{t('noData')}</h3>
-              <p className="mt-2 text-gray-500">Aucun certificat généré</p>
+              <p className="mt-2 text-gray-500">Aucun certificat genere</p>
             </div>
           ) : (
             <div className="overflow-x-auto">

@@ -44,10 +44,10 @@ const LoginPage = () => {
         <div className="absolute inset-0 bg-[#1E4620]/80"></div>
         <div className="relative z-10 flex flex-col justify-center p-12 text-white">
           <h1 className="font-poppins text-4xl font-bold mb-4">
-            Identification du Bétail
+            Identification du Betail
           </h1>
           <p className="text-xl text-white/90 mb-8">
-            Système National de Traçabilité Animale du Sénégal
+            Systeme National de Tracabilite Animale du Senegal
           </p>
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-[#EDBB05] rounded-lg flex items-center justify-center">
@@ -55,7 +55,7 @@ const LoginPage = () => {
             </div>
             <div>
               <p className="font-semibold">DIREL</p>
-              <p className="text-sm text-white/70">Ministère de l'Élevage</p>
+              <p className="text-sm text-white/70">Ministere de l&apos;Elevage</p>
             </div>
           </div>
         </div>
@@ -73,7 +73,7 @@ const LoginPage = () => {
               data-testid="language-toggle"
             >
               <Globe size={18} />
-              {language === 'fr' ? 'English' : 'Français'}
+              {language === 'fr' ? 'English' : 'Francais'}
             </Button>
           </div>
 
@@ -84,7 +84,7 @@ const LoginPage = () => {
             </div>
             <div>
               <p className="font-poppins font-bold text-[#1E4620]">DIREL</p>
-              <p className="text-xs text-gray-600">Identification Bétail</p>
+              <p className="text-xs text-gray-600">Identification Betail</p>
             </div>
           </div>
 
@@ -156,7 +156,7 @@ const LoginPage = () => {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="********"
                       className="pl-10 pr-10 h-12 bg-gray-50 border-gray-300 focus:border-[#1E4620] focus:ring-[#1E4620]"
                       required
                       data-testid="password-input"
@@ -206,10 +206,10 @@ const LoginPage = () => {
 
           {/* Demo Credentials */}
           <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <p className="text-sm font-semibold text-blue-800 mb-2">Identifiants de démo:</p>
+            <p className="text-sm font-semibold text-blue-800 mb-2">Identifiants de demo:</p>
             <p className="text-xs text-blue-700">Admin: admin@direl.sn / password123</p>
             <p className="text-xs text-blue-700">Agent: agent1@direl.sn / password123</p>
-            <p className="text-xs text-blue-700">Éleveur: eleveur1@email.sn / password123</p>
+            <p className="text-xs text-blue-700">Eleveur: eleveur1@email.sn / password123</p>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { usersAPI } from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -34,9 +34,9 @@ import { Plus, Search, Edit, Trash2, RotateCcw, UserCheck, UserX, Users } from '
 import { authAPI } from '@/lib/api';
 
 const REGIONS = [
-  'Dakar', 'Thiès', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
-  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sédhiou', 
-  'Kédougou', 'Matam', 'Kaffrine'
+  'Dakar', 'Thies', 'Saint-Louis', 'Louga', 'Diourbel', 'Fatick', 
+  'Kaolack', 'Tambacounda', 'Kolda', 'Ziguinchor', 'Sedhiou', 
+  'Kedougou', 'Matam', 'Kaffrine'
 ];
 
 const UsersPage = () => {
@@ -74,21 +74,21 @@ const UsersPage = () => {
   const handleCreateUser = async () => {
     try {
       await authAPI.register(newUser);
-      toast.success('Utilisateur créé avec succès');
+      toast.success('Utilisateur cree avec succes');
       setDialogOpen(false);
       setNewUser({ name: '', email: '', password: 'password123', role: 'eleveur', phone: '', region: '' });
       fetchUsers();
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Erreur lors de la création');
+      toast.error(error.response?.data?.detail || 'Erreur lors de la creation');
     }
   };
 
   const handleResetPassword = async (userId) => {
     try {
       const response = await usersAPI.resetPassword(userId);
-      toast.success(`Mot de passe réinitialisé: ${response.data.temp_password}`);
+      toast.success(`Mot de passe reinitialise: ${response.data.temp_password}`);
     } catch (error) {
-      toast.error('Erreur lors de la réinitialisation');
+      toast.error('Erreur lors de la reinitialisation');
     }
   };
 
@@ -96,7 +96,7 @@ const UsersPage = () => {
     if (!window.confirm('Voulez-vous vraiment supprimer cet utilisateur ?')) return;
     try {
       await usersAPI.delete(userId);
-      toast.success('Utilisateur supprimé');
+      toast.success('Utilisateur supprime');
       fetchUsers();
     } catch (error) {
       toast.error('Erreur lors de la suppression');
@@ -146,7 +146,7 @@ const UsersPage = () => {
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Créer un utilisateur</DialogTitle>
+              <DialogTitle>Creer un utilisateur</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 mt-4">
               <div className="space-y-2">
@@ -169,13 +169,13 @@ const UsersPage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Rôle</Label>
+                <Label>Role</Label>
                 <Select value={newUser.role} onValueChange={(v) => setNewUser({ ...newUser, role: v })}>
                   <SelectTrigger data-testid="new-user-role">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="eleveur">Éleveur</SelectItem>
+                    <SelectItem value="eleveur">Eleveur</SelectItem>
                     <SelectItem value="agent">Agent</SelectItem>
                     <SelectItem value="collecteur">Collecteur</SelectItem>
                     <SelectItem value="abattoir">Abattoir</SelectItem>
@@ -184,10 +184,10 @@ const UsersPage = () => {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Région</Label>
+                <Label>Region</Label>
                 <Select value={newUser.region} onValueChange={(v) => setNewUser({ ...newUser, region: v })}>
                   <SelectTrigger data-testid="new-user-region">
-                    <SelectValue placeholder="Sélectionner" />
+                    <SelectValue placeholder="Selectionner" />
                   </SelectTrigger>
                   <SelectContent>
                     {REGIONS.map(region => (
@@ -197,7 +197,7 @@ const UsersPage = () => {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Téléphone</Label>
+                <Label>Telephone</Label>
                 <Input
                   value={newUser.phone}
                   onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
@@ -205,13 +205,13 @@ const UsersPage = () => {
                   data-testid="new-user-phone"
                 />
               </div>
-              <p className="text-sm text-gray-500">Mot de passe par défaut: password123</p>
+              <p className="text-sm text-gray-500">Mot de passe par defaut: password123</p>
               <Button 
                 onClick={handleCreateUser} 
                 className="w-full bg-[#1E4620] hover:bg-[#163818]"
                 data-testid="create-user-btn"
               >
-                Créer l'utilisateur
+                Creer l&apos;utilisateur
               </Button>
             </div>
           </DialogContent>
@@ -234,13 +234,13 @@ const UsersPage = () => {
             </div>
             <Select value={roleFilter} onValueChange={setRoleFilter}>
               <SelectTrigger className="w-[180px]" data-testid="role-filter">
-                <SelectValue placeholder="Filtrer par rôle" />
+                <SelectValue placeholder="Filtrer par role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les rôles</SelectItem>
+                <SelectItem value="all">Tous les roles</SelectItem>
                 <SelectItem value="admin">Administrateur</SelectItem>
                 <SelectItem value="agent">Agent</SelectItem>
-                <SelectItem value="eleveur">Éleveur</SelectItem>
+                <SelectItem value="eleveur">Eleveur</SelectItem>
                 <SelectItem value="collecteur">Collecteur</SelectItem>
                 <SelectItem value="abattoir">Abattoir</SelectItem>
               </SelectContent>
@@ -264,8 +264,8 @@ const UsersPage = () => {
                   <TableRow className="bg-gray-50">
                     <TableHead className="font-semibold">Nom</TableHead>
                     <TableHead className="font-semibold">Email</TableHead>
-                    <TableHead className="font-semibold">Rôle</TableHead>
-                    <TableHead className="font-semibold">Région</TableHead>
+                    <TableHead className="font-semibold">Role</TableHead>
+                    <TableHead className="font-semibold">Region</TableHead>
                     <TableHead className="font-semibold">Statut</TableHead>
                     <TableHead className="font-semibold text-right">Actions</TableHead>
                   </TableRow>
@@ -300,7 +300,7 @@ const UsersPage = () => {
                             variant="ghost"
                             size="icon"
                             onClick={() => handleResetPassword(user.id)}
-                            title="Réinitialiser mot de passe"
+                            title="Reinitialiser mot de passe"
                             data-testid={`reset-password-${user.id}`}
                           >
                             <RotateCcw size={18} className="text-gray-600" />

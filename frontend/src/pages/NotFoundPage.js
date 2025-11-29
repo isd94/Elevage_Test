@@ -8,8 +8,8 @@ const NotFoundPage = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="text-center">
         <h1 className="font-poppins text-8xl font-bold text-[#1E4620]">404</h1>
-        <p className="text-2xl font-semibold text-gray-900 mt-4">Page non trouvée</p>
-        <p className="text-gray-600 mt-2">La page que vous recherchez n'existe pas ou a été déplacée.</p>
+        <p className="text-2xl font-semibold text-gray-900 mt-4">Page non trouvee</p>
+        <p className="text-gray-600 mt-2">La page que vous recherchez n&apos;existe pas ou a ete deplacee.</p>
         <div className="flex gap-4 justify-center mt-8">
           <Button variant="outline" asChild>
             <Link to="/" className="flex items-center gap-2">
